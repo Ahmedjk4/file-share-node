@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="tailwind.css" rel="stylesheet">
+  <title>File Share</title>
+  <style>
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f7fafc;
+    }
+    .form-container {
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <h1 class="text-2xl font-bold mb-4">Share a file</h1>
+      <% if (locals.error) { %>
+        <div class="mb-4" style="color: #dc2626;"><%= locals.error %></div>
+      <% } %>
+      <% if (locals.fileLink != null) { %>
+        <div class="mb-4">
+          <p class="mb-1">Your file is ready:</p>
+          <a href="<%= locals.fileLink %>" style="color:#2563eb; word-break: break-all;"><%= locals.fileLink %></a>
+        </div>
+      <% } %>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file" class="text-3xl font-bold underline">File:</label>
+        <input type="file" id="file" name="file" required class="block mb-4" />
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" class="block mb-4" />
+        <button style="grid-column: span 2;" type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Share</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
